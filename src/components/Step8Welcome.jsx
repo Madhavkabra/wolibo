@@ -10,6 +10,8 @@ const Step8Welcome = () => {
   const [phase, setPhase] = useState('loading');
 
   useEffect(() => {
+    let cancelled = false;
+
     const register = async () => {
       dispatch(setLoading(true));
       dispatch(setError(null));
@@ -35,9 +37,11 @@ const Step8Welcome = () => {
 
         await new Promise((resolve) => setTimeout(resolve, 3000));
 
+        if (cancelled) return;
         dispatch(setLoading(false));
         setPhase('welcome');
       } catch (err) {
+        if (cancelled) return;
         dispatch(setLoading(false));
         dispatch(setError(err?.response?.data?.error || 'Registration failed'));
         setPhase('welcome');
@@ -45,7 +49,8 @@ const Step8Welcome = () => {
     };
 
     register();
-  }, []);
+    return () => { cancelled = true; };
+  }, [dispatch]);
 
   if (phase === 'loading') {
     return (

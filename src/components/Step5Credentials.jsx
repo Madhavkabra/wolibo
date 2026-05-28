@@ -120,9 +120,9 @@ const Step5Credentials = () => {
           </span>
           <span className="font-lato text-[14px] leading-[18px] text-gray-700">
             I agree to Woliba's{' '}
-            <a href="#" className="text-primary hover:text-primary/80">Terms of Service</a>
+            <a href="/terms" target="_blank" className="text-primary hover:text-primary/80">Terms of Service</a>
             {' '}and{' '}
-            <a href="#" className="text-primary hover:text-primary/80">Privacy Policy</a>.
+            <a href="/terms" target="_blank" className="text-primary hover:text-primary/80">Privacy Policy</a>.
           </span>
         </label>
         {errors.terms && (

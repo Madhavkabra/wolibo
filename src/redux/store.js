@@ -12,7 +12,8 @@ const store = configureStore({
 store.subscribe(() => {
   const { registration } = store.getState();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(registration));
+    const { password, companyPassword, ...safeState } = registration;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
   } catch {}
 });
 

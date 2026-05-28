@@ -10,10 +10,13 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+    try {
+      const saved = JSON.parse(localStorage.getItem('woli_registration'));
+      if (saved?.token) {
+        config.headers.Authorization = `Bearer ${saved.token}`;
+      }
+    } catch {}
+
     return config;
   },
   (error) => Promise.reject(error)
